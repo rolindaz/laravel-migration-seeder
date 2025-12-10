@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class TrainController extends Controller
 {
     public function index(){
-        $trains = Train::all();
-        return view('home', compact('trains'));
+        $train = Train::where('trip_date', '2025-12-10');
+        return view('home', compact('train'));
     }
 }
