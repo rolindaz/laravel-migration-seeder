@@ -7,41 +7,61 @@
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 </head>
 <body>
-    <h1>
-        Ciao a tutti
-    </h1>
-    <div
-        class="table-responsive"
-    >
-        <table
-            class="table table-warning"
+    <div class="container">
+        <h1 class="text-center">
+            Tabellone partenze
+        </h1>
+        <div
+            class="table-responsive"
         >
-            <thead>
-                <tr>
-                    <th scope="col">Destinazione</th>
-                    <th scope="col">Partenza</th>
-                    <th scope="col">Operatore</th>
-                    <th scope="col">Orario di partenza</th>
-                    <th scope="col">Orario di arrivo</th>
-                    <th scope="col">Codice treno</th>
-                    <th scope="col">Numero carrozze</th>
-                    <th scope="col">In orario</th>
-                    <th scope="col">Cancellato</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr class="">
-                    <td scope="row">R1C1</td>
-                    <td>R1C2</td>
-                    <td>R1C3</td>
-                </tr>
-                <tr class="">
-                    <td scope="row">Item</td>
-                    <td>Item</td>
-                    <td>Item</td>
-                </tr>
-            </tbody>
-        </table>
+            <table
+                class="table table-warning"
+            >
+                <thead>
+                    <tr>
+                        <th scope="col">Destinazione</th>
+                        <th scope="col">Partenza</th>
+                        <th scope="col">Operatore</th>
+                        <th scope="col">Orario di partenza</th>
+                        <th scope="col">Orario di arrivo</th>
+                        <th scope="col">Codice treno</th>
+                        <th scope="col">Numero carrozze</th>
+                        <th scope="col">Note</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($trains as $train)
+                    <tr class="">
+                        <td scope="col">
+                            {{ $train['arr_station'] }}
+                        </td>
+                        <td scope="col">
+                            {{ $train['dep_station'] }}
+                        </td>
+                        <td scope="col">
+                            {{ $train['company'] }}
+                        </td>
+                        <td scope="col">
+                            {{ $train['dep_time'] }}
+                        </td>
+                        <td scope="col">
+                            {{ $train['arr_time'] }}
+                        </td>
+                        <td scope="col">
+                            {{ $train['train_code'] }}
+                        </td>
+                        <td scope="col">
+                            {{ $train['wagons'] }}
+                        </td>
+                        <td scope="col">
+                            {{ $train['on_time'] ? '' : 'In Ritardo'}}
+                            {{ $train['cancelled'] ? 'Cancellato' : ''}}
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     </div>
     
 </body>
