@@ -7,12 +7,12 @@
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 </head>
 <body>
-    <div class="container">
-        <h1 class="text-center">
+    <div class="container py-4">
+        <h1 class="text-center my-3">
             Tabellone partenze
         </h1>
         <div
-            class="table-responsive"
+            class="table-responsive mt-5"
         >
             <table
                 class="table table-warning"
@@ -54,8 +54,13 @@
                             {{ $train['wagons'] }}
                         </td>
                         <td scope="col">
-                            {{ $train['on_time'] ? '' : 'In Ritardo'}}
-                            {{ $train['cancelled'] ? 'Cancellato' : ''}}
+                            @if (!$train['on_time'] && $train['cancelled'])
+                                Cancellato
+                                @elseif (!$train['on_time'] && !$train['cancelled'])
+                                In ritardo
+                                @else
+                                
+                            @endif
                         </td>
                     </tr>
                     @endforeach
