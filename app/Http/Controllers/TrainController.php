@@ -9,6 +9,6 @@ class TrainController extends Controller
 {
     public function index(){
         $trains = Train::where('trip_date', '2025-12-10')->get();
-        return view('home', compact('trains'));
+        return view('home');
     }
 }
